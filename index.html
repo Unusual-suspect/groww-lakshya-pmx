@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Groww Lakshya · Goal-First AI Co-Pilot (PMx 2027 concept prototype · Team Athena)</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="stage">
+  <aside class="panel" id="panel">
+    <div class="panel-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="12" cy="12" r="10" fill="#00D09C"/><path d="M5 14.5C7.2 12 9.4 10.6 12 10.6c2.6 0 4.6 1.4 7 3.9" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/><path d="M5 14.5C7.8 14.5 9.8 16.5 12 18.2c2.2-1.7 4.2-3.7 7-3.7" stroke="#5367FF" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      Groww Lakshya <em>concept prototype</em>
+    </div>
+    <h1>Goal-first investing for first-salary earners</h1>
+    <p class="muted">PMx 2027 · IIT Guwahati · Team Athena (MDI Gurgaon). Sample user: <b>Aarav, 23, Indore</b> · ₹35,000/mo · ₹40,000 saved · bike ₹1,20,000 in 24 months.</p>
+
+    <h2>1 · Walk the core flow</h2>
+    <div class="btns" id="coreBtns">
+      <button data-go="setup" type="button"><span class="step-num">1</span>Speak a goal</button>
+      <button data-go="reality" type="button"><span class="step-num">2</span>Day-0 reality check</button>
+      <button data-go="home" type="button"><span class="step-num">3</span>Goal Lockbox</button>
+    </div>
+
+    <h2>2 · Fire a Moment That Matters</h2>
+    <div class="btns" id="scenarioBtns">
+      <button data-sc="dip" type="button">Market dip · M18 −15%</button>
+      <button data-sc="rally" type="button">Market rally · M12 +25%</button>
+      <button data-sc="inflation" type="button">Inflation shock · bike +10%</button>
+      <button data-sc="ratecut" type="button">RBI rate cut · M6 −0.5 pp</button>
+      <button data-sc="raise" type="button">Income · 20% raise</button>
+      <button data-sc="jobloss" type="button">Income · 2-month job gap</button>
+      <button data-sc="fomo" type="button" class="btn-fomo">Finfluencer: “move all to small-cap”</button>
+    </div>
+
+    <h2>3 · Language &amp; Wireframes</h2>
+    <div class="btns btns-row">
+      <button id="langBtn" type="button">Switch to Hinglish</button>
+      <a class="btn-link" href="wireframes.html">View wireframes →</a>
+    </div>
+
+    <p class="fine">All figures are hypothetical, computed by the deterministic engine (annual-effective compounding, SIP at start of month, savings 3%, debt 7%, equity 12% planning assumption; no tax, fees or exit loads). Not investment advice.</p>
+    <p class="panel-footer">Concept prototype · sample data · not affiliated with Groww</p>
+  </aside>
+
+  <main class="phone-wrap">
+    <div class="phone" id="phone" aria-label="Groww Lakshya mobile prototype">
+      <div class="status">
+        <span class="status-time">9:41</span>
+        <span class="notch" aria-hidden="true"></span>
+        <span class="status-icons" aria-hidden="true">
+          <span class="status-5g">5G</span>
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="#1B2141"><rect x="0" y="6" width="2.4" height="4" rx="0.6"/><rect x="3.6" y="4" width="2.4" height="6" rx="0.6"/><rect x="7.2" y="2" width="2.4" height="8" rx="0.6"/><rect x="10.8" y="0" width="2.4" height="10" rx="0.6"/></svg>
+          <svg width="20" height="10" viewBox="0 0 20 10" fill="none"><rect x="0.7" y="1" width="16.2" height="8" rx="2" stroke="#1B2141" stroke-width="1.2"/><rect x="2.3" y="2.5" width="11.5" height="5" rx="0.9" fill="#00B386"/><path d="M18.2 3.4v3.2" stroke="#1B2141" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+      </div>
+      <div class="screen" id="screen"></div>
+      <nav class="tabbar" aria-label="App navigation">
+        <button type="button" class="tab" data-tab="stocks">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span>Stocks</span>
+        </button>
+        <button type="button" class="tab" data-tab="mf">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.5 3"/></svg>
+          <span>Mutual Funds</span>
+        </button>
+        <button type="button" class="tab on" data-tab="goals" data-go="home">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span>Goals</span>
+        </button>
+        <button type="button" class="tab" data-tab="gr1" data-go="setup">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+          <span>Lakshya</span>
+        </button>
+      </nav>
+    </div>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

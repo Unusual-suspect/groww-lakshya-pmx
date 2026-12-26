@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Groww Lakshya · Lo-Fi Wireframes &amp; Flow (PMx 2027 · Team Athena)</title>
+<style>
+  :root {
+    --ink: #222938;
+    --line: #4B5563;
+    --muted: #6B7280;
+    --soft: #F3F4F6;
+    --soft2: #E5E7EB;
+    --white: #FFFFFF;
+    --note-bg: #EFF6FF;
+    --note-line: #3B82F6;
+    --note-ink: #1D4ED8;
+    --accent: #2563EB;
+    --sketch-font: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Trebuchet MS", sans-serif;
+    --ui-font: "Segoe UI", "Inter", system-ui, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #F8FAFC;
+    color: var(--ink);
+    font-family: var(--ui-font);
+  }
+
+  /* ---- Interactive Gallery Header ---- */
+  .page-head {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 22px 28px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1.5px dashed #CBD5E1;
+  }
+  .page-head h1 {
+    font-family: var(--sketch-font);
+    font-size: 24px;
+    margin: 0;
+    color: var(--ink);
+  }
+  .page-head p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .back-btn {
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--white);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .gallery {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 20px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .section-title {
+    font-family: var(--sketch-font);
+    font-size: 17px;
+    color: var(--note-ink);
+    margin: 0 0 10px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 22px;
+  }
+
+  /* ---- Single Wireframe Card (EXACT 500x640 logical) ---- */
+  .wf-card {
+    width: 500px;
+    height: 640px;
+    background: var(--white);
+    border: 2px dashed #CBD5E1;
+    border-radius: 18px 22px 16px 20px / 20px 16px 22px 18px;
+    padding: 16px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wf-card.highlight {
+    border: 2.5px solid var(--note-line);
+    background: #FBFDFF;
+  }
+
+  .wf-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .wf-title {
+    font-family: var(--sketch-font);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .wf-badge {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1.5px dashed var(--note-line);
+    background: var(--note-bg);
+    color: var(--note-ink);
+  }
+  .wf-badge.mand {
+    background: var(--note-ink);
+    color: var(--white);
+    border-style: solid;
+    border-color: var(--note-ink);
+  }
+
+  .wf-body {
+    flex: 1;
+    display: flex;
+    gap: 14px;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  /* ---- Sketchy Phone Frame ---- */
+  .wf-phone {
+    width: 274px;
+    flex-shrink: 0;
+    border: 2.4px solid var(--ink);
+    border-radius: 22px 26px 24px 21px / 26px 22px 23px 25px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px 8px;
+    gap: 6px;
+    position: relative;
+  }
+  .wf-card.highlight .wf-phone {
+    border-color: var(--note-ink);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+  }
+  .wf-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0 4px 3px;
+    border-bottom: 1.5px solid var(--soft2);
+  }
+  .wf-notch {
+    width: 56px;
+    height: 8px;
+    border: 1.5px solid var(--line);
+    border-radius: 99px;
+    background: var(--soft);
+  }
+  .wf-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    overflow: visible;
+  }
+  .wf-tabbar {
+    height: 24px;
+    border-top: 1.5px solid var(--soft2);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+  .wf-tabbar span {
+    font-size: 7.5px;
+    text-align: center;
+    color: var(--muted);
+    font-weight: 600;
+    border-radius: 4px;
+  }
+  .wf-tabbar span.on {
+    color: var(--ink);
+    font-weight: 800;
+    background: var(--soft2);
+  }
+
+  /* ---- Sketchy Wireframe Primitives ---- */
+  .box {
+    border: 1.5px solid var(--line);
+    border-radius: 7px 9px 6px 8px / 8px 6px 9px 7px;
+    background: var(--white);
+    padding: 5px 7px;
+    position: relative;
+  }
+  .box.grey { background: var(--soft); }
+  .box.dark { background: #374151; border-color: #1F2937; color: #FFFFFF; }
+  .box.dashed { border-style: dashed; background: #FAFAFA; }
+  .box.blue { border-color: var(--note-line); background: var(--note-bg); }
+  .box.hatched {
+    background: repeating-linear-gradient(-45deg, #F3F4F6, #F3F4F6 4px, #E5E7EB 4px, #E5E7EB 6px);
+  }
+
+  .w-h {
+    font-family: var(--sketch-font);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+  .w-t {
+    font-size: 8.5px;
+    line-height: 1.25;
+    color: var(--line);
+  }
+  .w-m {
+    font-size: 7.5px;
+    color: var(--muted);
+    line-height: 1.2;
+  }
+  .w-line {
+    height: 5px;
+    background: #D1D5DB;
+    border-radius: 4px;
+  }
+  .w-line.dark { background: #6B7280; }
+  .w-line.short { width: 62%; }
+  .w-line.mid { width: 82%; }
+
+  .w-chip-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .w-chip {
+    border: 1.3px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 2px;
+    text-align: center;
+    font-size: 7.5px;
+    font-weight: 700;
+    background: var(--soft);
+  }
+  .w-chip.on {
+    background: #D1D5DB;
+    border-width: 1.8px;
+    border-color: var(--ink);
+  }
+
+  .w-btn {
+    border: 1.8px solid var(--ink);
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 8.8px;
+    font-weight: 800;
+    background: #374151;
+    color: #FFFFFF;
+  }
+  .w-btn.outline {
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .w-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .w-bar {
+    height: 12px;
+    border: 1.3px solid var(--ink);
+    border-radius: 4px;
+    display: flex;
+    overflow: hidden;
+  }
+  .w-bar i { display: block; height: 100%; font-style: normal; font-size: 6.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .seg1 { background: #E5E7EB; color: #111827; }
+  .seg2 { background: #9CA3AF; color: #FFFFFF; }
+  .seg3 { background: #374151; color: #FFFFFF; }
+
+  .pin {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background: var(--note-ink);
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ui-font);
+    z-index: 4;
+    border: 1.5px solid #FFFFFF;
+  }
+
+  .wf-notes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .note-item {
+    background: var(--note-bg);
+    border: 1.3px dashed var(--note-line);
+    border-radius: 10px 8px 12px 9px / 9px 11px 8px 10px;
+    padding: 7px 8px;
+    font-family: var(--sketch-font);
+    font-size: 9.8px;
+    line-height: 1.3;
+    color: var(--note-ink);
+  }
+  .note-item b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 99px;
+    background: var(--note-ink);
+    color: #FFFFFF;
+    font-family: var(--ui-font);
+    font-size: 8.5px;
+    margin-right: 4px;
+    vertical-align: 1px;
+  }
+  .note-item span.k {
+    display: block;
+    font-family: var(--ui-font);
+    font-size: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1E40AF;
+    margin-bottom: 2px;
+  }
+  .note-meta {
+    margin-top: auto;
+    font-size: 8.5px;
+    color: var(--muted);
+    border-top: 1px dashed #CBD5E1;
+    padding-top: 6px;
+    line-height: 1.3;
+  }
+
+  .wf-foot {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* ---- Full-Flow Overview Canvas (EXACT 1600x600 logical, 16:6) ---- */
+  .flow-wrap {
+    width: 1600px;
+    height: 600px;
+    background: #FFFFFF;
+    border: 2px dashed #CBD5E1;
+    border-radius: 18px;
+    padding: 18px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .flow-scroll {
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .flow-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .flow-title h2 {
+    margin: 0;
+    font-family: var(--sketch-font);
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .flow-title .leg {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--note-ink);
+    font-weight: 700;
+  }
+  .flow-title .leg span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Capture mode for clean PNG exports */
+  body.capture-single {
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+  body.capture-single .page-head,
+  body.capture-single .gallery {
+    display: none !important;
+  }
+  #captureRoot {
+    display: none;
+  }
+  body.capture-single #captureRoot {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div>
+    <h1>Groww Lakshya · Lo-Fi Wireframes &amp; Decision Flow</h1>
+    <p>Whimsical-style greyscale architecture wireframes · PMx 2027 (IIT Guwahati) · Team Athena · Blue notes indicate trust, consent &amp; AI-safety guardrails</p>
+  </div>
+  <a class="back-btn" href="index.html">← Back to Hi-Fi Prototype</a>
+</header>
+
+<main class="gallery">
+  <section>
+    <h2 class="section-title">End-to-End Flow &amp; Branching Architecture (16:6 overview)</h2>
+    <div class="flow-scroll" id="flowGallerySlot"></div>
+  </section>
+  <section>
+    <h2 class="section-title">Individual Wireframe Screens (6-screen core flow + FOMO Shield branch)</h2>
+    <div class="grid" id="cardsGallerySlot"></div>
+  </section>
+</main>
+
+<div id="captureRoot"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const cards = {};
+
+  function shell({ id, numLabel, title, badge, highlight, bodyHtml, notes, footLeft, footRight }) {
+    return `
+      <article class="wf-card ${highlight ? "highlight" : ""}" id="${id}">
+        <div class="wf-top">
+          <div class="wf-title">${numLabel} · ${title}</div>
+          <span class="wf-badge ${highlight ? "mand" : ""}">${badge}</span>
+        </div>
+        <div class="wf-body">
+          <div class="wf-phone">
+            <div class="wf-status"><span>9:41</span><span class="wf-notch"></span><span>5G</span></div>
+            <div class="wf-screen">${bodyHtml}</div>
+            <div class="wf-tabbar">
+              <span>Stocks</span><span>MFs</span><span class="${id !== 'wf_1_setup' ? 'on' : ''}">Goals</span><span class="${id === 'wf_1_setup' ? 'on' : ''}">Lakshya</span>
+            </div>
+          </div>
+          <div class="wf-notes">
+            ${notes.map((n, i) => `<div class="note-item"><span class="k">Callout ${i + 1}</span><b>${i + 1}</b>${n}</div>`).join("")}
+            <div class="note-meta"><strong>Rule-based engine</strong> · All figures hypothetical · Zero auto-execution without consent.</div>
+          </div>
+        </div>
+        <div class="wf-foot">
+          <span>${footLeft}</span>
+          <span>${footRight}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  cards.wf_1_setup = shell({
+    id: "wf_1_setup", numLabel: "Screen 1", title: "Speak a Goal", badge: "Voice / NLP",
+    highlight: false,
+    bodyHtml: `
+      <div class="w-h" style="text-align:center;margin-top:2px;">Plan a goal</div>
+      <div class="box grey" style="text-align:center;padding:9px 6px;">
+        <span class="pin" style="top:-6px;right:-6px;">1</span>
+        <div style="width:46px;height:46px;border-radius:99px;border:2px solid #222938;background:#D1D5DB;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222938" stroke-width="2"><path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        </div>
+        <div class="w-t" style="font-weight:800;">Bolo ya likho — 20+ langs</div>
+      </div>
+      <div class="w-m" style="font-weight:700;">Quick goal chips</div>
+      <div class="w-chip-row">
+        <div class="w-chip on">Bike</div><div class="w-chip">Laptop</div><div class="w-chip">Trip</div>
+        <div class="w-chip">Course</div><div class="w-chip">Wedding</div><div class="w-chip">Rent</div>
+      </div>
+      <div class="box dashed">
+        <div class="w-m">Heard utterance:</div>
+        <div class="w-t" style="font-style:italic;">"Mujhe 2 saal mein ₹1.2L bike leni hai"</div>
+      </div>
+      <div class="box">
+        <span class="pin" style="top:-6px;right:-6px;">2</span>
+        <div class="w-h" style="font-size:9.5px;margin-bottom:3px;">Parsed Goal · Bike</div>
+        <div class="w-pair" style="grid-template-columns:repeat(4,1fr);gap:3px;margin-bottom:4px;">
+          <div class="box grey" style="padding:3px;text-align:center;"><div class="w-m">Now</div><div class="w-t" style="font-weight:800;">₹1.2L</div></div>
+          <div class="box grey" style="padding:3px;text-align:center;"><div class="w-m">Time</div><div class="w-t" style="font-weight:800;">24m</div></div>
+          <div class="box grey" style="padding:3px;text-align:center;"><div class="w-m">Infl</div><div class="w-t" style="font-weight:800;">5%/yr</div></div>
+          <div class="box grey" style="padding:3px;text-align:center;"><div class="w-m">Goal</div><div class="w-t" style="font-weight:800;">₹1.32L</div></div>
+        </div>
+        <div class="box hatched" style="padding:4px 6px;"><div class="w-m" style="font-weight:700;color:#222938;">Inflation drawer: ×(1.05)² → ₹1,32,300</div></div>
+      </div>
+      <div class="box grey" style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="pin" style="top:-6px;left:-6px;">3</span>
+        <span class="w-t" style="font-weight:700;margin-left:8px;">Separate emergency fund?</span>
+        <span style="border:1.5px solid #222938;border-radius:99px;padding:1px 7px;font-size:7.5px;font-weight:800;background:#D1D5DB;">YES</span>
+      </div>
+      <div class="w-btn" style="margin-top:auto;">See my plan →</div>
+    `,
+    notes: [
+      "Low-friction voice/text entry supports 20+ Indian languages so first-salary earners speak naturally.",
+      "NLP extracts rupee value, horizon & category inflation into an editable inflation drawer (no silent math).",
+      "Emergency-fund gate confirms bills will not force premature goal redemption before adding equity."
+    ],
+    footLeft: "Next → Screen 2 (Day-0 reality check)",
+    footRight: "Groww Lakshya · Lo-Fi"
+  });
+
+  cards.wf_2_reality = shell({
+    id: "wf_2_reality", numLabel: "Screen 2", title: "Day-0 Reality Check", badge: "Benchmark",
+    highlight: false,
+    bodyHtml: `
+      <div class="w-h">Day-0 reality check</div>
+      <div class="box hatched">
+        <span class="pin" style="top:-6px;right:-6px;">1</span>
+        <div class="w-h" style="font-size:9.5px;">At ₹3,000/mo you'd need 12.55%/yr — no safe option gives that.</div>
+      </div>
+      <div class="w-m" style="font-weight:700;">Safe options shortfall vs ₹1,32,300</div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div class="box grey" style="padding:4px 6px;">
+          <div style="display:flex;justify-content:space-between;" class="w-t"><b>Savings (3%)</b><span>₹1,16,698 · −₹15,602</span></div>
+          <div class="w-bar" style="height:6px;margin-top:2px;"><i class="seg2" style="width:88%"></i></div>
+        </div>
+        <div class="box grey" style="padding:4px 6px;">
+          <div style="display:flex;justify-content:space-between;" class="w-t"><b>Debt MF (7%)</b><span>₹1,23,112 · −₹9,188</span></div>
+          <div class="w-bar" style="height:6px;margin-top:2px;"><i class="seg2" style="width:93%"></i></div>
+        </div>
+        <div class="box grey" style="padding:4px 6px;">
+          <div style="display:flex;justify-content:space-between;" class="w-t"><b>Glide ₹3,000</b><span>₹1,23,286 · −₹9,014</span></div>
+          <div class="w-bar" style="height:6px;margin-top:2px;"><i class="seg2" style="width:93%"></i></div>
+        </div>
+      </div>
+      <div class="w-m" style="font-weight:700;margin-top:2px;">3 side-by-side ways to ₹1,32,300</div>
+      <div class="box" style="border-width:2px;border-color:#222938;">
+        <span class="pin" style="top:-6px;right:-6px;">2</span>
+        <div class="w-t"><b>[REC] Funded Glide</b> · <b>₹3,350/mo</b></div>
+        <div class="w-m">Eq 35%→0% by M18 · ₹1,32,294 at M24</div>
+        <div class="w-line mid" style="margin-top:3px;"></div>
+      </div>
+      <div class="box dashed">
+        <div class="w-t"><b>Step-up</b> · ₹3,000 now → ₹3,727 Y2</div>
+        <div class="w-m">Uses expected ~9% appraisal · ₹1,32,300</div>
+      </div>
+      <div class="box grey">
+        <span class="pin" style="bottom:-6px;right:-6px;">3</span>
+        <div class="w-t"><b>Shield (100% debt)</b> · <b>₹3,357/mo</b></div>
+        <div class="w-m">Zero equity risk · ₹1,32,313 at M24</div>
+      </div>
+      <div class="w-btn" style="margin-top:auto;">Start Funded Glide Plan →</div>
+    `,
+    notes: [
+      "Shows the shortfall FIRST so unrealistic return expectations (12.55%/yr) are corrected on Day 0.",
+      "Recommended glide path (₹3,350/mo) de-risks to 0% equity for the final 6 months.",
+      "Zero-equity Shield plan (₹3,357/mo) is always shown side-by-side to prevent equity pushiness."
+    ],
+    footLeft: "Next → Screen 3 (Goal Lockbox)",
+    footRight: "Groww Lakshya · Lo-Fi"
+  });
+
+  cards.wf_3_home = shell({
+    id: "wf_3_home", numLabel: "Screen 3", title: "Goal Lockbox (Home)", badge: "Calm Hub",
+    highlight: false,
+    bodyHtml: `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="w-h">Goal Lockbox</div>
+        <div class="w-chip" style="padding:2px 6px;font-size:6.8px;">No tickers · No F&amp;O</div>
+      </div>
+      <div class="box dark" style="display:flex;align-items:center;gap:9px;padding:8px;">
+        <span class="pin" style="top:-6px;right:-6px;">1</span>
+        <div style="width:52px;height:52px;border-radius:99px;border:5px solid #D1D5DB;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+          <b style="font-size:11px;">100%</b><span style="font-size:6px;">ON TRACK</span>
+        </div>
+        <div>
+          <div style="font-size:9.5px;font-weight:800;">Bike · Jan 2029</div>
+          <div style="font-size:7.5px;color:#E5E7EB;">Saved ₹40,000 · SIP ₹3,350</div>
+          <div style="font-size:7.5px;color:#E5E7EB;">Target ₹1,32,300</div>
+        </div>
+      </div>
+      <div class="box">
+        <span class="pin" style="top:-6px;right:-6px;">2</span>
+        <div class="w-h" style="font-size:9px;margin-bottom:3px;">4-Step Glide Path (S / D / E)</div>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div style="display:grid;grid-template-columns:46px 1fr 24px;gap:4px;align-items:center;background:#F3F4F6;border:1.3px solid #222938;border-radius:4px;padding:2px;">
+            <span class="w-m" style="color:#111;font-weight:800;">18-24m*</span>
+            <div class="w-bar" style="height:8px;"><i class="seg1" style="width:10%"></i><i class="seg2" style="width:55%"></i><i class="seg3" style="width:35%"></i></div>
+            <span class="w-m" style="text-align:right;font-weight:800;">35%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:46px 1fr 24px;gap:4px;align-items:center;">
+            <span class="w-m">12-18m</span>
+            <div class="w-bar" style="height:8px;"><i class="seg1" style="width:10%"></i><i class="seg2" style="width:65%"></i><i class="seg3" style="width:25%"></i></div>
+            <span class="w-m" style="text-align:right;">25%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:46px 1fr 24px;gap:4px;align-items:center;">
+            <span class="w-m">6-12m</span>
+            <div class="w-bar" style="height:8px;"><i class="seg1" style="width:15%"></i><i class="seg2" style="width:70%"></i><i class="seg3" style="width:15%"></i></div>
+            <span class="w-m" style="text-align:right;">15%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:46px 1fr 24px;gap:4px;align-items:center;">
+            <span class="w-m">0-6m</span>
+            <div class="w-bar" style="height:8px;"><i class="seg1" style="width:25%"></i><i class="seg2" style="width:75%"></i></div>
+            <span class="w-m" style="text-align:right;">0%</span>
+          </div>
+        </div>
+      </div>
+      <div class="w-pair" style="grid-template-columns:repeat(4,1fr);gap:3px;">
+        <div class="box grey" style="text-align:center;padding:3px;"><div class="w-m">M6</div><div class="w-t"><b>₹62k</b></div></div>
+        <div class="box grey" style="text-align:center;padding:3px;"><div class="w-m">M12</div><div class="w-t"><b>₹85k</b></div></div>
+        <div class="box grey" style="text-align:center;padding:3px;"><div class="w-m">M18</div><div class="w-t"><b>₹1.09L</b></div></div>
+        <div class="box" style="text-align:center;padding:3px;border-width:1.8px;"><div class="w-m">M24</div><div class="w-t"><b>₹1.32L</b></div></div>
+      </div>
+      <div class="box dashed">
+        <span class="pin" style="top:-6px;right:-6px;">3</span>
+        <div class="w-t"><b>What-If Slider</b></div>
+        <div style="height:4px;background:#D1D5DB;border-radius:4px;margin:7px 0;position:relative;">
+          <span style="position:absolute;left:46%;top:-4px;width:12px;height:12px;border-radius:99px;background:#222938;"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;" class="w-m"><span>Pause 2m</span><b>Base</b><span>+20% raise</span></div>
+      </div>
+      <div class="w-pair" style="margin-top:auto;">
+        <div class="w-btn outline" style="font-size:7.6px;padding:4px;">Market check</div>
+        <div class="w-btn outline" style="font-size:7.6px;padding:4px;">FOMO shield</div>
+      </div>
+    `,
+    notes: [
+      "Funding Ratio ring replaces daily red/green P&L tickers to suppress panic checking.",
+      "4-step glide path highlights current band (*) and shows equity shrinking to 0% before purchase.",
+      "Interactive What-If slider previews pause or raise outcomes with exact deterministic values."
+    ],
+    footLeft: "Triggers → Alert (4) or FOMO (7)",
+    footRight: "Groww Lakshya · Lo-Fi"
+  });
+
+  cards.wf_4_alert = shell({
+    id: "wf_4_alert", numLabel: "Screen 4", title: "Moment Alert (Push)", badge: "Lock Screen",
+    highlight: false,
+    bodyHtml: `
+      <div class="box grey" style="text-align:center;padding:12px 6px;border-style:dashed;">
+        <div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;color:#222938;line-height:1;">09:41</div>
+        <div class="w-m">Tuesday · 18 Jul 2028 · Month 18</div>
+      </div>
+      <div class="box" style="border-width:2px;border-color:#222938;padding:9px;">
+        <span class="pin" style="top:-6px;right:-6px;">1</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b class="w-t" style="font-size:8.5px;">GROWW LAKSHYA · NOW</b>
+          <span class="w-chip" style="padding:1px 5px;font-size:6.5px;">M18 DIP</span>
+        </div>
+        <div class="w-h" style="font-size:10px;margin-bottom:3px;">Market fell 15%. Your bike fund dipped only ₹2,495 (−2.3%).</div>
+        <div class="w-t">Scheduled lock-in ready for last 6 months. Tap to review before anything moves.</div>
+        <div style="margin-top:6px;" class="w-btn">Review Consent Screen →</div>
+      </div>
+      <div class="box dashed" style="padding:7px 8px;">
+        <span class="pin" style="top:-6px;right:-6px;">2</span>
+        <div class="w-m" style="font-weight:800;">EXAMPLE: LOW-IMPACT EVENT</div>
+        <div class="w-t"><b>RBI cut 0.5% (M6):</b> Impact just ₹510 (0.4%).</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+          <span class="w-chip" style="background:#FFFFFF;border-style:dashed;">Hold steady · No action</span>
+          <span class="w-m">&lt;1% threshold</span>
+        </div>
+      </div>
+      <div class="box grey" style="padding:7px 8px;margin-top:auto;">
+        <span class="pin" style="top:-6px;left:-6px;">3</span>
+        <div class="w-m" style="margin-left:10px;"><b>No auto-trade rule:</b> Tapping opens Screen 5 (Consent). Dismissing leaves allocation untouched.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px;padding:2px 4px;">
+        <div class="w-line"></div>
+        <div class="w-line short"></div>
+      </div>
+    `,
+    notes: [
+      "Calm push copy translates -15% market noise into exact rupee impact (-₹2,495) to curb panic.",
+      "Materiality threshold (<1% impact, e.g. RBI cut ₹510) sends a Hold-steady notice instead of trade nudges.",
+      "Deep-links straight to the mandatory Consent screen; dismissing never changes the portfolio."
+    ],
+    footLeft: "Next → Screen 5 (Consent Gate)",
+    footRight: "Groww Lakshya · Lo-Fi"
+  });
+
+  cards.wf_5_consent = shell({
+    id: "wf_5_consent", numLabel: "Screen 5", title: "Allocation Change & Consent", badge: "MANDATORY GATE",
+    highlight: true,
+    bodyHtml: `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="w-chip on" style="padding:2px 6px;font-size:6.8px;">MARKET DIP · M18</span>
+        <span class="w-chip" style="border-color:#1D4ED8;color:#1D4ED8;background:#EFF6FF;font-size:6.6px;padding:2px 5px;">CONSENT</span>
+      </div>
+      <div class="w-h" style="font-size:9.8px;">Markets fell 15%. Bike dipped ₹2,495 (−2.3%).</div>
+      <div class="w-m">Glide path cut equity to 15% early (vs ₹17,018 loss at 100% eq).</div>
+      <div class="box blue" style="padding:5px 6px;">
+        <span class="pin" style="top:-6px;right:-6px;">1</span>
+        <div class="w-m" style="font-weight:800;color:#1D4ED8;margin-bottom:2px;">BEFORE vs AFTER (S / D / E)</div>
+        <div style="display:grid;grid-template-columns:30px 1fr;gap:4px;align-items:center;margin-bottom:2px;">
+          <span class="w-m">Before</span>
+          <div class="w-bar"><i class="seg1" style="width:15%">15</i><i class="seg2" style="width:70%">70%</i><i class="seg3" style="width:15%">15</i></div>
+        </div>
+        <div style="display:grid;grid-template-columns:30px 1fr;gap:4px;align-items:center;">
+          <span class="w-m">After</span>
+          <div class="w-bar"><i class="seg1" style="width:25%">25%</i><i class="seg2" style="width:75%">75%</i></div>
+        </div>
+      </div>
+      <div class="w-pair" style="gap:3px;">
+        <div class="box grey" style="padding:3px 5px;"><div class="w-m">Before dip</div><div class="w-t"><b>₹1,08,642</b></div></div>
+        <div class="box grey" style="padding:3px 5px;"><div class="w-m">Fund now</div><div class="w-t"><b>₹1,06,147</b></div></div>
+        <div class="box grey" style="padding:3px 5px;"><div class="w-m">M24 proj.</div><div class="w-t"><b>₹1,29,726</b></div></div>
+        <div class="box grey" style="padding:3px 5px;"><div class="w-m">Gap</div><div class="w-t"><b>₹2,574</b></div></div>
+      </div>
+      <div class="box" style="padding:4px 6px;">
+        <span class="pin" style="top:-6px;right:-6px;">2</span>
+        <div class="w-m" style="font-weight:800;">Action + Trade-off &amp; Tax</div>
+        <div class="w-t">Lock 0% eq last 6m; skip rebound, stop drop. Tax/exit load: <b>₹0</b>.</div>
+      </div>
+      <div class="box dashed" style="display:flex;justify-content:space-between;align-items:center;padding:4px 7px;">
+        <span class="pin" style="top:-6px;left:-6px;">3</span>
+        <span class="w-t" style="font-weight:800;margin-left:10px;">▶ Play audio explainer (25s)</span>
+        <span class="w-m">EN/HI</span>
+      </div>
+      <div class="w-pair" style="position:relative;">
+        <span class="pin" style="top:-7px;right:-6px;">4</span>
+        <div class="w-btn" style="font-size:7.3px;padding:6px 3px;">Approve 0% + ₹422</div>
+        <div class="w-btn outline" style="font-size:7.3px;padding:6px 3px;">Lock, buy +1 mo</div>
+      </div>
+      <div class="w-m" style="text-align:center;text-decoration:underline;font-weight:700;">Keep as is (→ Lockbox)</div>
+      <div class="box grey" style="padding:3px 5px;margin-top:auto;">
+        <div class="w-m" style="font-size:6.2px;text-align:center;line-height:1.18;">AI-generated explanation of a rule-based plan. Not investment advice. Investments are subject to market risks.</div>
+      </div>
+    `,
+    notes: [
+      "Mandatory human-in-the-loop gate: visual Before/After allocation bars make risk shifts unmistakable.",
+      "Explicit trade-off + rupee grid + tax/exit-load line prevent blind approval of AI explanations.",
+      "Voice explainer supports Hinglish/regional accessibility for first-salary earners.",
+      "Two equal-weight CTAs + Keep-as-is link eliminate dark-pattern nudging; SEBI-style note pinned."
+    ],
+    footLeft: "Approve → Screen 6 · Keep → Screen 3",
+    footRight: "MANDATORY · Highlighted"
+  });
+
+  cards.wf_6_approved = shell({
+    id: "wf_6_approved", numLabel: "Screen 6", title: "Approved + Audit Receipt", badge: "Audit Log",
+    highlight: false,
+    bodyHtml: `
+      <div class="box grey" style="text-align:center;padding:12px 6px;border-width:2px;border-color:#222938;">
+        <div style="width:42px;height:42px;border-radius:99px;background:#374151;color:#FFF;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;">✓</div>
+        <div class="w-h" style="font-size:11.5px;">Plan update approved</div>
+        <div class="w-m">Rule-based execution queued after consent</div>
+      </div>
+      <div class="box blue" style="padding:7px 8px;">
+        <span class="pin" style="top:-6px;right:-6px;">1</span>
+        <div class="w-t" style="color:#1D4ED8;"><b>OTP / biometric confirmed</b></div>
+        <div class="w-m" style="color:#1E40AF;">Explicit device-verified user approval</div>
+      </div>
+      <div class="box" style="display:flex;flex-direction:column;gap:5px;padding:8px;">
+        <span class="pin" style="top:-6px;right:-6px;">2</span>
+        <div class="w-m" style="font-weight:800;">CONSENT RECEIPT</div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #CBD5E1;padding-bottom:3px;" class="w-t"><span>Goal</span><b>Bike · Jan 2029</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #CBD5E1;padding-bottom:3px;" class="w-t"><span>Action</span><b>0% eq + ₹422/mo</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #CBD5E1;padding-bottom:3px;" class="w-t"><span>Mix shift</span><b>15% → 0% eq</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #CBD5E1;padding-bottom:3px;" class="w-t"><span>Audit ID</span><b>LK-2027-M18-4821</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px dashed #CBD5E1;padding-bottom:3px;" class="w-t"><span>Timestamp</span><b>18 Jul 2028 · 09:41</b></div>
+        <div style="display:flex;justify-content:space-between;" class="w-t"><span>Tax / Exit load</span><b>₹0</b></div>
+      </div>
+      <div class="box grey" style="padding:5px 6px;">
+        <span class="pin" style="top:-6px;left:-6px;">3</span>
+        <div class="w-m" style="margin-left:10px;">Immutable log retained for compliance &amp; user export.</div>
+      </div>
+      <div class="w-btn" style="margin-top:auto;">Back to Goal Lockbox</div>
+      <div class="w-btn outline">Copy audit-log ID</div>
+    `,
+    notes: [
+      "Strong step-up confirmation (biometric + OTP) ensures every allocation shift is intentional.",
+      "Receipt binds exact action, rupee shift, mix change, audit-log ID & IST timestamp.",
+      "Immutable log supports future SEBI-aligned audits and resolves override disputes cleanly."
+    ],
+    footLeft: "Loops back → Screen 3 (Lockbox)",
+    footRight: "Groww Lakshya · Lo-Fi"
+  });
+
+  cards.wf_7_fomo = shell({
+    id: "wf_7_fomo", numLabel: "Branch 7", title: "Finfluencer Shield (FOMO)", badge: "Guardrail Modal",
+    highlight: false,
+    bodyHtml: `
+      <div class="box grey" style="display:flex;justify-content:space-between;opacity:0.7;">
+        <span class="w-m">Goal Lockbox · Bike</span>
+        <span class="w-m"><b>0% eq locked</b></span>
+      </div>
+      <div class="box" style="border-width:2.2px;border-color:#222938;flex:1;display:flex;flex-direction:column;gap:7px;padding:9px;">
+        <div style="display:flex;gap:7px;align-items:center;">
+          <div style="width:28px;height:28px;border:1.8px solid #222938;border-radius:8px;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-weight:800;">!</div>
+          <div>
+            <div class="w-h" style="font-size:10.5px;">Finfluencer Shield</div>
+            <div class="w-m">Intercepted before moving money</div>
+          </div>
+        </div>
+        <div class="box dashed">
+          <span class="pin" style="top:-6px;right:-6px;">1</span>
+          <div class="w-m">REQUESTED:</div>
+          <div class="w-t" style="font-style:italic;">"Move my bike fund to a small-cap fund (from a Reel)"</div>
+        </div>
+        <div class="w-pair">
+          <div class="box hatched" style="text-align:center;padding:7px 4px;">
+            <b style="font-size:12px;">19%–25.7%</b>
+            <div class="w-m">1-yr equity loss odds</div>
+          </div>
+          <div class="box hatched" style="text-align:center;padding:7px 4px;">
+            <b style="font-size:12px;">−25.7%</b>
+            <div class="w-m">Worst 1-yr SIP</div>
+          </div>
+        </div>
+        <div class="box dark" style="padding:7px;">
+          <span class="pin" style="top:-6px;right:-6px;">2</span>
+          <div style="font-size:9.5px;font-weight:800;">Your bike is 6 months away.</div>
+          <div style="font-size:7.3px;color:#E5E7EB;">0% equity locked for final 6m.</div>
+        </div>
+        <div class="box blue" style="text-align:center;padding:8px 6px;">
+          <div class="w-h" style="font-size:9.2px;color:#1D4ED8;">Ready to delay your bike by 6–12 months if markets drop?</div>
+        </div>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:5px;position:relative;">
+          <span class="pin" style="top:-7px;right:-6px;">3</span>
+          <div class="w-btn">Keep my goal safe</div>
+          <div class="w-btn outline">Override anyway (logged)</div>
+        </div>
+      </div>
+    `,
+    notes: [
+      "Triggered whenever a user attempts an off-plan high-risk switch (e.g., from social-media Reels).",
+      "Translates historical loss odds (19%–25.7%, worst −25.7%) into a concrete 6–12 month bike delay.",
+      "Primary action preserves goal safety; user retains autonomy via logged override → Screen 6."
+    ],
+    footLeft: "Safe → Screen 3 · Override → Screen 6",
+    footRight: "FOMO Branch · Lo-Fi"
+  });
+
+  function renderFlowSvg() {
+    return `
+      <div class="flow-wrap" id="wf_flow">
+        <div class="flow-title">
+          <h2>Groww Lakshya · End-to-End Decision Flow &amp; Safety Branches</h2>
+          <div class="leg">
+            <span><svg width="24" height="6"><line x1="0" y1="3" x2="24" y2="3" stroke="#222938" stroke-width="2.2"/></svg> Primary Flow</span>
+            <span><svg width="24" height="6"><line x1="0" y1="3" x2="24" y2="3" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 3"/></svg> Guardrail / Return Branch</span>
+            <span style="background:#1D4ED8;color:#FFF;padding:2px 8px;border-radius:99px;font-size:9.5px;">MANDATORY CONSENT GATE</span>
+          </div>
+        </div>
+        <svg width="1556" height="516" viewBox="0 0 1556 516" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:'Segoe UI',Arial,sans-serif;">
+          <defs>
+            <marker id="arrDark" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#222938"/>
+            </marker>
+            <marker id="arrBlue" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#1D4ED8"/>
+            </marker>
+          </defs>
+
+          <!-- Background subtle grid dots -->
+          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#E2E8F0"/>
+          </pattern>
+          <rect x="0" y="0" width="1556" height="516" rx="12" fill="url(#dots)" stroke="#E2E8F0"/>
+
+          <!-- MAIN SPINE CARDS (y=36, h=256, w=206 each, gap=54 -> x = 22, 282, 542, 802, 1062, 1322) -->
+          <!-- 1. Speak Goal -->
+          <g transform="translate(22,36)">
+            <rect width="206" height="256" rx="16" fill="#FFFFFF" stroke="#222938" stroke-width="2.2"/>
+            <rect x="12" y="12" width="182" height="24" rx="6" fill="#F3F4F6" stroke="#9CA3AF"/>
+            <text x="103" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#222938">1 · Speak a Goal</text>
+            <circle cx="103" cy="78" r="24" fill="#D1D5DB" stroke="#222938" stroke-width="2"/>
+            <path d="M103 65a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0v-8a5 5 0 0 1 5-5z" fill="none" stroke="#222938" stroke-width="2"/>
+            <path d="M93 78a10 10 0 0 0 20 0M103 88v5M98 93h10" fill="none" stroke="#222938" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="103" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#374151">Bolo ya likho · 20+ langs</text>
+            <rect x="14" y="128" width="54" height="19" rx="5" fill="#D1D5DB" stroke="#222938"/><text x="41" y="141" text-anchor="middle" font-size="8.5" font-weight="700">Bike</text>
+            <rect x="76" y="128" width="54" height="19" rx="5" fill="#F3F4F6" stroke="#6B7280"/><text x="103" y="141" text-anchor="middle" font-size="8.5">Laptop</text>
+            <rect x="138" y="128" width="54" height="19" rx="5" fill="#F3F4F6" stroke="#6B7280"/><text x="165" y="141" text-anchor="middle" font-size="8.5">Trip</text>
+            <rect x="14" y="156" width="178" height="44" rx="7" fill="#FAFAFA" stroke="#4B5563" stroke-dasharray="4 2"/>
+            <text x="22" y="172" font-size="8.8" font-weight="700" fill="#222938">₹1.2L today · 24m · 5% infl</text>
+            <text x="22" y="188" font-size="9.2" font-weight="800" fill="#1D4ED8">→ Target: ₹1,32,300</text>
+            <rect x="14" y="210" width="178" height="30" rx="7" fill="#374151"/>
+            <text x="103" y="229" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">See my plan →</text>
+          </g>
+
+          <!-- 2. Day-0 Reality Check -->
+          <g transform="translate(282,36)">
+            <rect width="206" height="256" rx="16" fill="#FFFFFF" stroke="#222938" stroke-width="2.2"/>
+            <rect x="12" y="12" width="182" height="24" rx="6" fill="#F3F4F6" stroke="#9CA3AF"/>
+            <text x="103" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#222938">2 · Day-0 Reality Check</text>
+            <rect x="14" y="46" width="178" height="34" rx="7" fill="#E5E7EB" stroke="#374151"/>
+            <text x="103" y="61" text-anchor="middle" font-size="8.8" font-weight="800" fill="#111827">₹3,000/mo needs 12.55%/yr</text>
+            <text x="103" y="73" text-anchor="middle" font-size="8" fill="#4B5563">No safe option gives that</text>
+            <rect x="14" y="88" width="178" height="14" rx="3" fill="#F3F4F6" stroke="#9CA3AF"/><rect x="14" y="88" width="142" height="14" rx="3" fill="#9CA3AF"/>
+            <rect x="14" y="108" width="178" height="14" rx="3" fill="#F3F4F6" stroke="#9CA3AF"/><rect x="14" y="108" width="154" height="14" rx="3" fill="#9CA3AF"/>
+            <text x="14" y="138" font-size="8.5" font-weight="800" fill="#374151">3 side-by-side options:</text>
+            <rect x="14" y="145" width="178" height="24" rx="5" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+            <text x="22" y="160" font-size="8.6" font-weight="800" fill="#1D4ED8">Glide (rec) · ₹3,350/mo</text>
+            <rect x="14" y="174" width="178" height="24" rx="5" fill="#F3F4F6" stroke="#6B7280"/>
+            <text x="22" y="189" font-size="8.5" fill="#222938">Shield 100% debt · ₹3,357/mo</text>
+            <rect x="14" y="210" width="178" height="30" rx="7" fill="#374151"/>
+            <text x="103" y="229" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">Start Funded Glide →</text>
+          </g>
+
+          <!-- 3. Goal Lockbox -->
+          <g transform="translate(542,36)">
+            <rect width="206" height="256" rx="16" fill="#FFFFFF" stroke="#222938" stroke-width="2.2"/>
+            <rect x="12" y="12" width="182" height="24" rx="6" fill="#F3F4F6" stroke="#9CA3AF"/>
+            <text x="103" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#222938">3 · Goal Lockbox</text>
+            <rect x="14" y="46" width="178" height="58" rx="9" fill="#374151"/>
+            <circle cx="48" cy="75" r="20" fill="none" stroke="#D1D5DB" stroke-width="4.5"/>
+            <text x="48" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">100%</text>
+            <text x="78" y="70" font-size="10" font-weight="800" fill="#FFFFFF">Bike · Jan 2029</text>
+            <text x="78" y="85" font-size="8.3" fill="#E5E7EB">No tickers · No F&amp;O</text>
+            <text x="14" y="120" font-size="8.5" font-weight="800" fill="#374151">4-step glide: 35→25→15→0%</text>
+            <rect x="14" y="127" width="178" height="10" rx="3" fill="#E5E7EB"/><rect x="32" y="127" width="98" height="10" rx="0" fill="#9CA3AF"/><rect x="130" y="127" width="62" height="10" rx="3" fill="#374151"/>
+            <rect x="14" y="142" width="178" height="10" rx="3" fill="#E5E7EB"/><rect x="32" y="142" width="116" height="10" rx="0" fill="#9CA3AF"/><rect x="148" y="142" width="44" height="10" rx="3" fill="#374151"/>
+            <rect x="14" y="157" width="178" height="10" rx="3" fill="#E5E7EB"/><rect x="41" y="157" width="124" height="10" rx="0" fill="#9CA3AF"/><rect x="165" y="157" width="27" height="10" rx="3" fill="#374151"/>
+            <rect x="14" y="172" width="178" height="10" rx="3" fill="#E5E7EB"/><rect x="59" y="172" width="133" height="10" rx="3" fill="#9CA3AF"/>
+            <rect x="14" y="192" width="178" height="22" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-dasharray="3 2"/>
+            <text x="103" y="206" text-anchor="middle" font-size="8.4" font-weight="700" fill="#222938">What-If: Pause 2m ↔ Raise</text>
+            <text x="103" y="236" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1D4ED8">Milestones: M6 → M24</text>
+          </g>
+
+          <!-- 4. Moment Alert -->
+          <g transform="translate(802,36)">
+            <rect width="206" height="256" rx="16" fill="#FFFFFF" stroke="#222938" stroke-width="2.2"/>
+            <rect x="12" y="12" width="182" height="24" rx="6" fill="#F3F4F6" stroke="#9CA3AF"/>
+            <text x="103" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#222938">4 · Moment Alert</text>
+            <text x="103" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="#222938">09:41</text>
+            <text x="103" y="78" text-anchor="middle" font-size="8.2" fill="#6B7280">Push notification</text>
+            <rect x="14" y="92" width="178" height="82" rx="9" fill="#F3F4F6" stroke="#222938" stroke-width="1.8"/>
+            <text x="24" y="109" font-size="8.2" font-weight="800" fill="#222938">GROWW LAKSHYA · M18 DIP</text>
+            <text x="24" y="126" font-size="9" font-weight="700" fill="#222938">Market fell 15%. Bike fund</text>
+            <text x="24" y="139" font-size="9" font-weight="700" fill="#222938">dipped only ₹2,495 (−2.3%).</text>
+            <text x="24" y="158" font-size="8" fill="#1D4ED8" font-weight="700">Tap to review plan →</text>
+            <rect x="14" y="186" width="178" height="52" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-dasharray="4 2"/>
+            <text x="22" y="203" font-size="8.2" font-weight="800" fill="#1D4ED8">Triggers:</text>
+            <text x="22" y="216" font-size="8" fill="#1E40AF">Dip · Rally · Inflation · Raise</text>
+            <text x="22" y="229" font-size="8" fill="#1E40AF">Job gap · RBI cut (&lt;1% filter)</text>
+          </g>
+
+          <!-- 5. MANDATORY CONSENT GATE (highlighted!) -->
+          <g transform="translate(1062,24)">
+            <rect x="-8" y="-8" width="222" height="296" rx="20" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="7 4"/>
+            <rect x="26" y="-20" width="154" height="22" rx="99" fill="#1D4ED8"/>
+            <text x="103" y="-6" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">MANDATORY CONSENT GATE</text>
+            <rect y="12" width="206" height="256" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.6"/>
+            <rect x="12" y="24" width="182" height="24" rx="6" fill="#DBEAFE" stroke="#1D4ED8"/>
+            <text x="103" y="40" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1E3A8A">5 · Change &amp; Consent</text>
+            <text x="14" y="66" font-size="8.4" font-weight="800" fill="#222938">Before vs After split bars</text>
+            <rect x="14" y="72" width="178" height="12" rx="3" fill="#E5E7EB"/><rect x="41" y="72" width="124" height="12" rx="1" fill="#9CA3AF"/><rect x="165" y="72" width="27" height="12" rx="3" fill="#1D4ED8"/>
+            <rect x="14" y="88" width="178" height="12" rx="3" fill="#E5E7EB"/><rect x="59" y="88" width="133" height="12" rx="3" fill="#9CA3AF"/>
+            <rect x="14" y="108" width="85" height="28" rx="5" fill="#F3F4F6" stroke="#9CA3AF"/><text x="56" y="125" text-anchor="middle" font-size="8.5" font-weight="800">₹1,06,147</text>
+            <rect x="107" y="108" width="85" height="28" rx="5" fill="#F3F4F6" stroke="#9CA3AF"/><text x="149" y="125" text-anchor="middle" font-size="8.5" font-weight="800">Gap ₹2,574</text>
+            <rect x="14" y="144" width="178" height="28" rx="6" fill="#FAFAFA" stroke="#4B5563"/>
+            <text x="103" y="161" text-anchor="middle" font-size="8.3" fill="#222938">Trade-off + Tax/Exit load: ₹0</text>
+            <rect x="14" y="179" width="178" height="20" rx="5" fill="#EFF6FF" stroke="#3B82F6" stroke-dasharray="3 2"/>
+            <text x="103" y="192" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1D4ED8">▶ Audio explainer (EN/HI)</text>
+            <rect x="14" y="206" width="85" height="26" rx="6" fill="#1D4ED8"/><text x="56" y="222" text-anchor="middle" font-size="8.3" font-weight="800" fill="#FFF">Approve A</text>
+            <rect x="107" y="206" width="85" height="26" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/><text x="149" y="222" text-anchor="middle" font-size="8.3" font-weight="800" fill="#1D4ED8">Option B</text>
+            <text x="103" y="246" text-anchor="middle" font-size="8" font-weight="700" fill="#4B5563" text-decoration="underline">Keep as is</text>
+            <text x="103" y="261" text-anchor="middle" font-size="6.8" fill="#6B7280">Rule-based · Not investment advice</text>
+          </g>
+
+          <!-- 6. Approved + Audit Receipt -->
+          <g transform="translate(1322,36)">
+            <rect width="206" height="256" rx="16" fill="#FFFFFF" stroke="#222938" stroke-width="2.2"/>
+            <rect x="12" y="12" width="182" height="24" rx="6" fill="#F3F4F6" stroke="#9CA3AF"/>
+            <text x="103" y="28" text-anchor="middle" font-size="11.2" font-weight="800" fill="#222938">6 · Approved &amp; Receipt</text>
+            <circle cx="103" cy="72" r="21" fill="#374151"/>
+            <path d="M93 72l7 7 13-14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <text x="103" y="109" text-anchor="middle" font-size="9.5" font-weight="800" fill="#222938">OTP / Biometric OK</text>
+            <rect x="14" y="122" width="178" height="84" rx="7" fill="#F3F4F6" stroke="#4B5563"/>
+            <text x="22" y="139" font-size="8.2" font-weight="700" fill="#222938">Action: 0% eq + ₹422/mo</text>
+            <text x="22" y="156" font-size="8.2" fill="#374151">Mix: 15% eq → 0% eq</text>
+            <text x="22" y="173" font-size="8.2" font-weight="700" fill="#1D4ED8">Audit: LK-2027-M18-4821</text>
+            <text x="22" y="190" font-size="7.8" fill="#6B7280">18 Jul 2028 · 09:41 IST</text>
+            <rect x="14" y="216" width="178" height="26" rx="7" fill="#374151"/>
+            <text x="103" y="233" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">Back to Lockbox</text>
+          </g>
+
+          <!-- SPINE ARROWS -->
+          <line x1="228" y1="164" x2="278" y2="164" stroke="#222938" stroke-width="2.4" marker-end="url(#arrDark)"/>
+          <line x1="488" y1="164" x2="538" y2="164" stroke="#222938" stroke-width="2.4" marker-end="url(#arrDark)"/>
+          <line x1="748" y1="164" x2="798" y2="164" stroke="#222938" stroke-width="2.4" marker-end="url(#arrDark)"/>
+          <line x1="1008" y1="164" x2="1050" y2="164" stroke="#222938" stroke-width="2.4" marker-end="url(#arrDark)"/>
+          <line x1="1276" y1="164" x2="1318" y2="164" stroke="#222938" stroke-width="2.4" marker-end="url(#arrDark)"/>
+          <rect x="1275" y="135" width="46" height="17" rx="99" fill="#DBEAFE" stroke="#1D4ED8"/>
+          <text x="1298" y="147" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1D4ED8">Approve</text>
+
+          <!-- BRANCH 7: FOMO SHIELD (below Screen 3) -->
+          <g transform="translate(502,356)">
+            <rect width="286" height="126" rx="14" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="6 3"/>
+            <text x="16" y="24" font-size="11.5" font-weight="800" fill="#1D4ED8">7 · Finfluencer Shield (FOMO Branch)</text>
+            <text x="16" y="42" font-size="9.2" fill="#374151">"Move bike fund to small-cap (from a Reel)"</text>
+            <rect x="16" y="54" width="124" height="32" rx="6" fill="#F3F4F6" stroke="#4B5563"/>
+            <text x="78" y="69" text-anchor="middle" font-size="9.5" font-weight="800">19%–25.7%</text>
+            <text x="78" y="81" text-anchor="middle" font-size="7.5" fill="#6B7280">1-yr loss odds</text>
+            <rect x="148" y="54" width="122" height="32" rx="6" fill="#F3F4F6" stroke="#4B5563"/>
+            <text x="209" y="69" text-anchor="middle" font-size="9.5" font-weight="800">−25.7%</text>
+            <text x="209" y="81" text-anchor="middle" font-size="7.5" fill="#6B7280">Worst 1-yr SIP</text>
+            <text x="16" y="109" font-size="9" font-weight="800" fill="#222938">Bike is 6 months away — ready to delay 6–12m?</text>
+          </g>
+
+          <!-- Arrow: Screen 3 down to FOMO -->
+          <path d="M602,292 L602,352" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrBlue)"/>
+          <rect x="498" y="313" width="98" height="19" rx="99" fill="#EFF6FF" stroke="#3B82F6"/>
+          <text x="547" y="326" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1D4ED8">Reel / switch try</text>
+
+          <!-- Arrow: FOMO Keep goal safe back up to Screen 3 -->
+          <path d="M686,356 L686,296" fill="none" stroke="#222938" stroke-width="2" marker-end="url(#arrDark)"/>
+          <rect x="694" y="313" width="88" height="19" rx="99" fill="#FFFFFF" stroke="#222938"/>
+          <text x="738" y="326" text-anchor="middle" font-size="8.2" font-weight="800" fill="#222938">Keep goal safe</text>
+
+          <!-- Arrow: FOMO Override anyway -> Screen 6 -->
+          <path d="M788,434 L1425,434 L1425,296" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrBlue)"/>
+          <rect x="1032" y="423" width="144" height="21" rx="99" fill="#EFF6FF" stroke="#1D4ED8"/>
+          <text x="1104" y="437" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1D4ED8">Override anyway (logged)</text>
+
+          <!-- BRANCH: HOLD STEADY (from Moment Alert & Consent) -->
+          <g transform="translate(838,352)">
+            <rect width="206" height="60" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.9"/>
+            <text x="103" y="23" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1D4ED8">Hold Steady (No Trade)</text>
+            <text x="103" y="40" text-anchor="middle" font-size="8.5" fill="#1E40AF">RBI cut −₹510 (&lt;1% impact)</text>
+            <text x="103" y="52" text-anchor="middle" font-size="7.8" fill="#4B5563">Logged calmly · ₹0 churn</text>
+          </g>
+          <path d="M905,292 L905,348" fill="none" stroke="#1D4ED8" stroke-width="1.9" stroke-dasharray="4 3" marker-end="url(#arrBlue)"/>
+          <path d="M1044,382 L1390,382 L1390,296" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#arrBlue)"/>
+          <rect x="1166" y="372" width="76" height="19" rx="99" fill="#FFFFFF" stroke="#1D4ED8"/>
+          <text x="1204" y="385" text-anchor="middle" font-size="8" font-weight="800" fill="#1D4ED8">Hold steady</text>
+
+          <!-- BRANCH: Keep as is (Consent -> Lockbox return loop) -->
+          <path d="M1165,312 L1165,332 L645,332 L645,296" fill="none" stroke="#222938" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrDark)"/>
+          <rect x="970" y="321" width="90" height="20" rx="99" fill="#FFFFFF" stroke="#222938"/>
+          <text x="1015" y="334" text-anchor="middle" font-size="8.4" font-weight="800" fill="#222938">Keep as is</text>
+
+          <!-- Footer annotation note on left -->
+          <g transform="translate(22,366)">
+            <rect width="424" height="114" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-dasharray="5 3"/>
+            <text x="16" y="24" font-size="11" font-weight="800" fill="#1D4ED8">Design Principles (Blue Notes)</text>
+            <text x="16" y="44" font-size="9.5" fill="#1E40AF">1. Rule-based engine computes every rupee; AI only explains.</text>
+            <text x="16" y="62" font-size="9.5" fill="#1E40AF">2. Nothing moves without explicit Consent (Screen 5) + OTP/bio.</text>
+            <text x="16" y="80" font-size="9.5" fill="#1E40AF">3. Doing nothing ("Hold steady") is celebrated when impact &lt; 1%.</text>
+            <text x="16" y="98" font-size="9.5" fill="#1E40AF">4. FOMO overrides stay possible — friction + immutable log only.</text>
+          </g>
+        </svg>
+      </div>
+    `;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const cap = params.get("capture");
+
+  if (cap) {
+    document.body.classList.add("capture-single");
+    const root = document.getElementById("captureRoot");
+    if (cap === "wf_flow") {
+      root.innerHTML = renderFlowSvg();
+    } else if (cards[cap]) {
+      root.innerHTML = cards[cap];
+    } else {
+      root.innerHTML = cards.wf_1_setup;
+    }
+  } else {
+    document.getElementById("flowGallerySlot").innerHTML = renderFlowSvg();
+    document.getElementById("cardsGallerySlot").innerHTML = Object.values(cards).join("");
+  }
+})();
+</script>
+</body>
+</html>
